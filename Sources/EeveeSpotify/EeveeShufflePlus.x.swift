@@ -100,7 +100,8 @@ private func swizzleMethods(on cls: AnyClass, label: String) {
         let enc = method_getTypeEncoding(m).map { String(cString: $0) } ?? ""
         guard enc.hasPrefix("@@") else { continue }
 
-        guard let origIMP = method_getImplementation(m) else { continue }
+        let origIMP: IMP = method_getImplementation(m)
+
 
         let capturedSel = sel
         let capturedLabel = label
